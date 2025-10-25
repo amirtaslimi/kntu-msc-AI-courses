@@ -1,0 +1,17 @@
+run all
+hdfs namenode -format
+start-all.cmd
+
+add input
+hdfs dfs -mkdir /input
+hdfs dfs -put pizza.csv /input/
+
+javac -cp %HADOOP_CP% <some_directory>/*.java -d dist/
+jar -cvf <application_name>.jar <some_directory>/*.class
+
+hadoop jar your-hadoop-job.jar YourMainClass /input /output
+
+
+show
+hdfs dfs -cat /output/part-r-00000
+hdfs dfs -get /output/part-r-00000 output.txt
