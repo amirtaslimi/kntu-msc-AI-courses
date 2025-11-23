@@ -1,0 +1,335 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\newcommand{\scalar}[1]{\mathit{#1}} % Scalars
+\newcommand{\vect}[1]{\mathbf{#1}} % Vectors
+\newcommand{\matrixx}[1]{\mathbf{#1}} % Matrices
+\newcommand{\reals}{\mathbb{R}} % Real numbers
+
+\title{Math4Ai HW 4}
+\author{Amirhossein Taslimi}
+\date{December 2024}
+
+\begin{document}
+
+\maketitle
+
+\section*{Solutions}
+\subsection*{Question 2, 6}
+
+We are given the function:
+\[
+f(\vect{x}) = \frac{\vect{x}^T \matrixx{A} \vect{x}}{\vect{x}^T \matrixx{B} \vect{x}},
+\]
+where \(\matrixx{A}\) and \(\matrixx{B}\) are symmetric matrices. We aim to find the critical points of \(f(\vect{x})\), assuming \(\matrixx{B}\) is invertible. We will show that the critical points occur either when \(\vect{x}^T \matrixx{B} \vect{x} = 0\) or when \(\vect{x}\) is an eigenvector of \(\matrixx{B}^{-1}\matrixx{A}\).
+
+\subsection*{Step 1: Gradient of \(f(\vect{x})\)}
+Using the quotient rule for gradients, the gradient of a scalar function of the form:
+\[
+f(\vect{x}) = \frac{g(\vect{x})}{h(\vect{x})}
+\]
+is given by:
+\[
+\nabla f(\vect{x}) = \frac{h(\vect{x}) \nabla g(\vect{x}) - g(\vect{x}) \nabla h(\vect{x})}{h(\vect{x})^2}.
+\]
+
+Here, \(g(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x}\) and \(h(\vect{x}) = \vect{x}^T \matrixx{B} \vect{x}\).
+
+\subsection*{Step 2: Compute \(\nabla g(\vect{x})\)}
+The function \(g(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x}\) has the gradient:
+\[
+\nabla g(\vect{x}) = 2 \matrixx{A} \vect{x}.
+\]
+
+\subsection*{Step 3: Compute \(\nabla h(\vect{x})\)}
+Similarly, for \(h(\vect{x}) = \vect{x}^T \matrixx{B} \vect{x}\), the gradient is:
+\[
+\nabla h(\vect{x}) = 2 \matrixx{B} \vect{x}.
+\]
+
+\subsection*{Step 4: Substitute into the gradient formula}
+Substituting these into the gradient formula, we have:
+\[
+\nabla f(\vect{x}) = \frac{2 \left[ (\vect{x}^T \matrixx{B} \vect{x}) \matrixx{A} \vect{x} - (\vect{x}^T \matrixx{A} \vect{x}) \matrixx{B} \vect{x} \right]}{(\vect{x}^T \matrixx{B} \vect{x})^2}.
+\]
+
+\subsection*{Step 5: Critical Points}
+Critical points occur when \(\nabla f(\vect{x}) = 0\), which implies:
+\[
+(\vect{x}^T \matrixx{B} \vect{x}) \matrixx{A} \vect{x} = (\vect{x}^T \matrixx{A} \vect{x}) \matrixx{B} \vect{x}.
+\]
+
+Rearranging, we get:
+\[
+\matrixx{A} \vect{x} = \lambda \matrixx{B} \vect{x},
+\]
+where \(\lambda = \frac{\vect{x}^T \matrixx{A} \vect{x}}{\vect{x}^T \matrixx{B} \vect{x}}\).
+
+This is the generalized eigenvalue problem:
+\[
+\matrixx{B}^{-1} \matrixx{A} \vect{x} = \lambda \vect{x}.
+\]
+
+Thus, the critical points correspond to the eigenvectors of \(\matrixx{B}^{-1} \matrixx{A}\).
+
+\subsection*{Step 6: Condition for \(\vect{x}^T \matrixx{B} \vect{x} = 0\)}
+If \(\vect{x}^T \matrixx{B} \vect{x} = 0\), the denominator of \(f(\vect{x})\) vanishes. While such points are excluded from the domain of \(f(\vect{x})\), they may still represent critical points in a broader context, for instance, if \(\vect{x}\) lies in the null space of \(\matrixx{B}\).
+
+\subsection*{Conclusion}
+The critical points of \(f(\vect{x})\) are:
+\begin{enumerate}
+    \item Points where \(\vect{x}^T \matrixx{B} \vect{x} = 0\) (degenerate case).
+    \item Eigenvectors of \(\matrixx{B}^{-1} \matrixx{A}\).
+\end{enumerate}
+
+
+\subsection*{Question 7 b:}
+
+
+\[
+f(\vect{n}) = \mathrm{Diag}(\vect{n}) \, \vect{a} \vect{a}^\top \vect{n} 
+= \sum_{i=1}^n n_i a_i a_i n_i
+\]
+
+\[
+f(\vect{n} + \alpha \vect{u}) = \sum_{i=1}^n (n_i + \alpha u_i) a_i a_i (n_i + \alpha u_i) 
+\]
+
+\[
+\frac{d f(\vect{n})}{d \alpha} = \sum_{i=1}^n (u_i a_i a_i x_i + x_i a_i a_i u_i)
+= \mathrm{Diag}(\vect{a} \vect{a}^\top) \, \vect{u}
+\]
+
+\subsection*{Question 7 d:}
+
+\[
+f(\vect{n} + \alpha \vect{u}) = (\vect{n} + \alpha \vect{u})^\top 
+\matrixx{A} (\vect{n} + \alpha \vect{u}) (\vect{n} + \alpha \vect{u})^\top 
+\matrixx{A} (\vect{n} + \alpha \vect{u}) \matrixx{A} (\vect{n} + \alpha \vect{u})
+\]
+
+\[
+\frac{d}{d\alpha} f(\vect{n} + \alpha \vect{u}) = 
+\vect{u}^\top \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} + 
+\vect{n}^\top \matrixx{A} \vect{u} \vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} +
+\vect{n}^\top \matrixx{A} \vect{n} \vect{u}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} +
+\vect{n}^\top \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{u} \matrixx{A} \vect{n} +
+\vect{n}^\top \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{u}
+\]
+
+
+further:
+
+\[
+\frac{d}{d\alpha} f(\vect{n} + \alpha \vect{u}) = 
+\vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{u} + 
+\vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{u} +
+\vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{u} +
+\vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{n}  \vect{n}^\top \matrixx{A} \vect{u} +
+\vect{n}^\top \matrixx{A} \vect{n} \vect{n}^\top \matrixx{A} \vect{n} \matrixx{A} \vect{u}
+\]
+
+
+
+\subsection*{Question 9}
+
+1. \textbf{Symmetric Matrix Decomposition:}  
+   Any square matrix \( \matrixx{\tilde{A}} \in \reals^{n \times n} \) can be decomposed into a symmetric part and a skew-symmetric part:
+   \[
+   \matrixx{\tilde{A}} = \frac{1}{2} \left( \matrixx{\tilde{A}} + \matrixx{\tilde{A}}^T \right) + \frac{1}{2} \left( \matrixx{\tilde{A}} - \matrixx{\tilde{A}}^T \right).
+   \]
+   - The symmetric part is:
+     \[
+     \matrixx{A}_\text{sym} = \frac{1}{2} \left( \matrixx{\tilde{A}} + \matrixx{\tilde{A}}^T \right).
+     \]
+   - The skew-symmetric part is:
+     \[
+     \matrixx{A}_\text{skew} = \frac{1}{2} \left( \matrixx{\tilde{A}} - \matrixx{\tilde{A}}^T \right).
+     \]
+
+2. \textbf{Property of Skew-Symmetric Matrices:}  
+   For any skew-symmetric matrix \( \matrixx{A}_\text{skew} \), we have:
+   \[
+   \vect{x}^T \matrixx{A}_\text{skew} \vect{x} = 0, \quad \forall \vect{x} \in \reals^n.
+   \]
+   This follows from the fact that \( \matrixx{A}_\text{skew}^T = -\matrixx{A}_\text{skew} \), and hence:
+   \[
+   \vect{x}^T \matrixx{A}_\text{skew} \vect{x} = -\vect{x}^T \matrixx{A}_\text{skew} \vect{x},
+   \]
+   which implies \( \vect{x}^T \matrixx{A}_\text{skew} \vect{x} = 0 \).
+
+3. \textbf{Rewrite the Function \( f \):}  
+   Substitute the decomposition of \( \matrixx{\tilde{A}} \) into the function \( f \):
+   \[
+   f(\vect{x}) = \vect{x}^T \matrixx{\tilde{A}} \vect{x} = \vect{x}^T \left( \matrixx{A}_\text{sym} + \matrixx{A}_\text{skew} \right) \vect{x}.
+   \]
+   Using the property of skew-symmetric matrices, \( \vect{x}^T \matrixx{A}_\text{skew} \vect{x} = 0 \), we get:
+   \[
+   f(\vect{x}) = \vect{x}^T \matrixx{A}_\text{sym} \vect{x}.
+   \]
+
+4. \textbf{Conclusion:}  
+   Let \( \matrixx{A} = \matrixx{A}_\text{sym} = \frac{1}{2} \left( \matrixx{\tilde{A}} + \matrixx{\tilde{A}}^T \right) \).  
+   Then \( \matrixx{A} \) is symmetric, and:
+   \[
+   f(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x}.
+   \]
+
+Thus, we have shown that for every \( \matrixx{\tilde{A}} \), there exists a symmetric matrix \( \matrixx{A} \) such that \( f(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x} \).
+
+
+
+
+\subsection*{Question 10}
+
+
+\subsection*{(c) \( f(\vect{x}) = (\vect{x}^\top \matrixx{A} \vect{x})^2 \)}
+
+
+Given that \( g(\vect{x}) = f(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x} \), we need to compute the second derivative of \( g(\vect{x}) f(\vect{x}) \).
+
+The product of \( g(\vect{x}) \) and \( f(\vect{x}) \) is:
+
+\[
+g(\vect{x}) f(\vect{x}) = \left( \vect{x}^T \matrixx{A} \vect{x} \right) \left( \vect{x}^T \matrixx{A} \vect{x} \right)
+\]
+
+which simplifies to:
+
+\[
+g(\vect{x}) f(\vect{x}) = \left( \vect{x}^T \matrixx{A} \vect{x} \right)^2
+\]
+
+\subsubsection*{Gradient Calculation:}
+
+To differentiate \( \left( \vect{x}^T \matrixx{A} \vect{x} \right)^2 \), we use the chain rule:
+
+\[
+\frac{d}{d\vect{x}} \left( \left( \vect{x}^T \matrixx{A} \vect{x} \right)^2 \right) = 2 \left( \vect{x}^T \matrixx{A} \vect{x} \right) \cdot \frac{d}{d\vect{x}} \left( \vect{x}^T \matrixx{A} \vect{x} \right)
+\]
+
+The derivative of \( \vect{x}^T \matrixx{A} \vect{x} \) with respect to \( \vect{x} \) is:
+
+\[
+\frac{d}{d\vect{x}} \left( \vect{x}^T \matrixx{A} \vect{x} \right) = 2 \matrixx{A} \vect{x}
+\]
+
+Thus, the first derivative is:
+
+\[
+\frac{d}{d\vect{x}} \left( \left( \vect{x}^T \matrixx{A} \vect{x} \right)^2 \right) = 4 \left( \vect{x}^T \matrixx{A} \vect{x} \right) \matrixx{A} \vect{x}
+\]
+
+\subsubsection*{Hessian Calculation:}
+
+Now, we differentiate \( 4 \left( \vect{x}^T \matrixx{A} \vect{x} \right) \matrixx{A} \vect{x} \) again, applying the product rule:
+
+\[
+\frac{d}{d\vect{x}} \left( 4 \left( \vect{x}^T \matrixx{A} \vect{x} \right) \matrixx{A} \vect{x} \right) = 4 \left[ \frac{d}{d\vect{x}} \left( \vect{x}^T \matrixx{A} \vect{x} \right) \matrixx{A} \vect{x} + \left( \vect{x}^T \matrixx{A} \vect{x} \right) \frac{d}{d\vect{x}} \left( \matrixx{A} \vect{x} \right) \right]
+\]
+
+The derivative of \( \vect{x}^T \matrixx{A} \vect{x} \) is \( 2 \matrixx{A} \vect{x} \), and the derivative of \( \matrixx{A} \vect{x} \) with respect to \( \vect{x} \) is \( \matrixx{A} \). Therefore, the second derivative is:
+
+\[
+\frac{d^2}{d\vect{x}^2} \left( \left( \vect{x}^T \matrixx{A} \vect{x} \right)^2 \right) = 4 \left[ 2 \matrixx{A} \vect{x} \matrixx{A} \vect{x} + \left( \vect{x}^T \matrixx{A} \vect{x} \right) \matrixx{A} \right]
+\]
+
+
+
+
+
+\subsection*{(d) \( f(\vect{x}) = \frac{\vect{x}^\top \matrixx{A} \vect{x}}{\vect{x}^\top \matrixx{B} \vect{x}} \)}
+
+
+We are interested in computing the second derivative of the quotient \( h(\vect{x}) = \frac{f(\vect{x})}{g(\vect{x})} \).
+
+#### Derivative of \( f(\vect{x}) \):
+
+We first compute the derivative of the quadratic form \( f(\vect{x}) = \vect{x}^T \matrixx{A} \vect{x} \). Using the standard result for the derivative of quadratic forms, we have:
+
+\[
+\frac{d}{d\vect{x}} \left( \vect{x}^T \matrixx{A} \vect{x} \right) = 2 \matrixx{A} \vect{x}
+\]
+
+Thus,
+
+\[
+f'(\vect{x}) = 2 \matrixx{A} \vect{x}
+\]
+
+#### Derivative of \( g(\vect{x}) \):
+
+Similarly, for \( g(\vect{x}) = \vect{x}^T \matrixx{B} \vect{x} \), we get:
+
+\[
+\frac{d}{d\vect{x}} \left( \vect{x}^T \matrixx{B} \vect{x} \right) = 2 \matrixx{B} \vect{x}
+\]
+
+Thus,
+
+\[
+g'(\vect{x}) = 2 \matrixx{B} \vect{x}
+\]
+
+To compute the second derivative \( h''(\vect{x}) \), we differentiate \( h'(\vect{x}) \) again using the quotient rule:
+
+\[
+h''(\vect{x}) = \frac{d}{d\vect{x}} \left( \frac{(\vect{x}^T \matrixx{B} \vect{x}) (2 \matrixx{A} \vect{x}) - (\vect{x}^T \matrixx{A} \vect{x}) (2 \matrixx{B} \vect{x})}{(\vect{x}^T \matrixx{B} \vect{x})^2} \right)
+\]
+
+Using the quotient rule for this expression:
+
+\[
+h''(\vect{x}) = \frac{ \left[ (\vect{x}^T \matrixx{B} \vect{x}) \cdot (2 \matrixx{A}) - (\vect{x}^T \matrixx{A} \vect{x}) \cdot (2 \matrixx{B}) \right] (\vect{x}^T \matrixx{B} \vect{x})^2 - \left[ (\vect{x}^T \matrixx{B} \vect{x}) (2 \matrixx{A} \vect{x}) - (\vect{x}^T \matrixx{A} \vect{x}) (2 \matrixx{B} \vect{x}) \right] \cdot 2 (\vect{x}^T \matrixx{B} \vect{x}) (\matrixx{B} \vect{x})}{(\vect{x}^T \matrixx{B} \vect{x})^4}
+\]
+
+
+\subsection*{(e) \( f(\vect{x}) = \sum_{i=1}^n \sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}} \)}
+
+\subsubsection*{Gradient Calculation:}
+The gradient of \( f(\vect{x}) \) is:
+\[
+\nabla f(\vect{x}) = \sum_{i=1}^n \frac{\nabla (\vect{x}^\top \matrixx{A}_i \vect{x})}{2 \sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}}.
+\]
+
+We know:
+\[
+\nabla (\vect{x}^\top \matrixx{A}_i \vect{x}) = 2 \matrixx{A}_i \vect{x}.
+\]
+
+Thus:
+\[
+\nabla f(\vect{x}) = \sum_{i=1}^n \frac{\matrixx{A}_i \vect{x}}{\sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}}.
+\]
+
+\subsubsection*{Hessian Calculation:}
+The Hessian is:
+\[
+\nabla^2 f(\vect{x}) = \sum_{i=1}^n \nabla \left( \frac{\matrixx{A}_i \vect{x}}{\sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}} \right).
+\]
+
+Using the product rule, we get:
+\[
+\nabla \left( \frac{\matrixx{A}_i \vect{x}}{\sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}} \right) = \frac{\matrixx{A}_i}{\sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}} - \frac{\matrixx{A}_i \vect{x} (\vect{x}^\top \matrixx{A}_i)}{(\vect{x}^\top \matrixx{A}_i \vect{x})^{3/2}}.
+\]
+
+Thus:
+\[
+\nabla^2 f(\vect{x}) = \sum_{i=1}^n \left( \frac{\matrixx{A}_i}{\sqrt{\vect{x}^\top \matrixx{A}_i \vect{x}}} - \frac{\matrixx{A}_i \vect{x} (\vect{x}^\top \matrixx{A}_i)}{(\vect{x}^\top \matrixx{A}_i \vect{x})^{3/2}} \right).
+\]
+
+
+
+
+
+
+
+
+\end{document}
+
+
+
+
+
+
+

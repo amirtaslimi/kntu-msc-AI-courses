@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{authblk}
+% Macros for sets, vectors, and matrices
+\newcommand{\Real}{\mathbb{R}}
+
+% Theorem Environments
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proofthm}{Proof}
+
+\title{Homework 1}
+\author{AmirHossein Taslimi}
+\date{\today}
+\affil{K. N. Toosi University of Technology}
+
+\begin{document}
+
+\maketitle
+
+\section*{Proposition and Lemma}
+
+\begin{proposition}\label{prop:linearity}
+    consider the linear map $f: \mathbb{R}^n \to \Real^m$ defined as $f(\mathbf{x}) = \mathbf{A}\mathbf{x}$ with $\mathbf{A} \in \Real^{n \times n}$.if $\mathbf{A}$ is non-singular then $\mathbf{f}$ is a bijection.
+\end{proposition}
+To prove this we use the following lemma.
+
+\begin{lemma}\label{lemma:distributive}
+   if $\mathbf{A} \in \Real^{n \times n}$ is non-singular then $\mathbf{A}\mathbf{x}=0$ implies $\mathbf{x} = 0$ for $\mathbf{x} \in \Real^{n}$.
+\end{lemma}
+
+\section*{Proofs}
+
+\begin{proof}
+    let Let $\mathbf{A} = [\mathbf{a_1},\mathbf{a_2},\dots,\mathbf{a_n}]$ where $\mathbf{a_i} \in \Real^{n}$ is the $i$-th column of $\mathbf{A}$. then
+    \begin{equation}\label{eq:distributive}
+    \mathbf{A}\mathbf{x}=
+  [\mathbf{a_1},\mathbf{a_2},\dots,\mathbf{a_n}] \cdot \begin{pmatrix} x_1 \\ x_2 \\ \dots \\ x_n \end{pmatrix}= \sum_{i=1}^n x_i \mathbf{a_i}. 
+    \end{equation}
+    As $\mathbf{A}$ in non-singular, $\mathbf{a_1},\mathbf{a_2},\dots,\mathbf{a_n}$ are linearly independent. Thus, $\sum_{i=1}^n x_i \mathbf{a_i} = 0 $ implies $x_1 = x_2 = \dots = x_n = 0$, giving $\mathbf{x} = \mathbf{0}$
+\end{proof}
+
+\begin{proof}
+    of proposition \ref{prop:linearity} first we prove that $f$ is one-to-one. Assume that $f(\mathbf{x_1})=f(\mathbf{x_2})$ for $\mathbf{x_1},\mathbf{x_2} \in \Real^{n}$. This gives $\mathbf{A}\mathbf{x_1}=\mathbf{A}\mathbf{x_2}$, and thus $\mathbf{A}(\mathbf{x_1}-\mathbf{x_2})=\mathbf{0}$. Now from lemma \ref{lemma:distributive} we have $\mathbf{x_1} - \mathbf{x-2}=0$ and hence $\mathbf{x_1} = \mathbf{x_2}$, proving that $f$ is one-to-one.
+
+    now, $\mathbf{a_1},\mathbf{a_2},\dots,\mathbf{a_n}$ are $n$ linearly independent vectors in $\Real^{n}$ and thus span $\Real^{n}$. This means that any vector $\mathbf{y} \in \Real^{n}$ can be written as $\mathbf{y} = \sum_{i=1}^n x_i \mathbf{a_i}$ for some scalars $x_1, x_2, \dots, x_n \in \Real$. As we observed in \ref{eq:distributive} this means that any vector $\mathbf{y} \in \Real^{n}$ can be written as \begin{equation}
+        \mathbf{y} = \mathbf{A}\mathbf{x} = f(\mathbf{x}),
+    \end{equation} 
+    for some $\mathbf{x} \in \Real^{n}$. This proves that $f$ is onto. The function $f$ is one-to-one and therefore a bijection.
+    
+    
+  
+\end{proof}
+
+
+
+\end{document}

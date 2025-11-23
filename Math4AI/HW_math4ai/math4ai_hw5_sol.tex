@@ -1,0 +1,231 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\scalar}[1]{#1}                % Scalars: italic letters
+\newcommand{\vect}[1]{\mathbf{#1}}         % Vectors: bold lowercase letters
+\newcommand{\mat}[1]{\mathbf{#1}}          % Matrices: bold uppercase letters
+
+\title{math4AI hw5}
+\author{Amirhossein Taslimi}
+\date{January 2025}
+
+\begin{document}
+\maketitle
+\section*{Question 1}
+Let \( C \subseteq \Real^n \) be a convex set, with \( \vect{x}_1, \dots, \vect{x}_k \in C \), and let \( \theta_1, \dots, \theta_k \in \Real \) satisfy \( \theta_i \geq 0 \) and
+\[
+\theta_1 + \dots + \theta_k = 1.
+\]
+Show that \( \theta_1 \vect{x}_1 + \dots + \theta_k \vect{x}_k \in C \). (The definition of convexity is that this holds for \( k = 2 \); you must show it for arbitrary \( k \).) \textit{Hint.} Use induction on \( k \).
+
+\textbf{Solution.} This is readily shown by induction from the definition of a convex set. We illustrate the idea for \( k = 3 \), leaving the general case to the reader. Suppose that \( \vect{x}_1, \vect{x}_2, \vect{x}_3 \in C \), and \( \theta_1 + \theta_2 + \theta_3 = 1 \) with \( \theta_1, \theta_2, \theta_3 \geq 0 \). We will show that
+\[
+\vect{y} = \theta_1 \vect{x}_1 + \theta_2 \vect{x}_2 + \theta_3 \vect{x}_3 \in C.
+\]
+At least one of the \( \theta_i \) is not equal to one; without loss of generality, we can assume that \( \theta_1 \neq 1 \). Then we can write
+\[
+\vect{y} = \theta_1 \vect{x}_1 + (1 - \theta_1)(\mu_2 \vect{x}_2 + \mu_3 \vect{x}_3),
+\]
+where \( \mu_2 = \frac{\theta_2}{1 - \theta_1} \) and \( \mu_3 = \frac{\theta_3}{1 - \theta_1} \). Note that \( \mu_2, \mu_3 \geq 0 \) and
+\[
+\mu_2 + \mu_3 = \frac{\theta_2 + \theta_3}{1 - \theta_1} = \frac{1 - \theta_1}{1 - \theta_1} = 1.
+\]
+Since \( C \) is convex and \( \vect{x}_2, \vect{x}_3 \in C \), we conclude that \( \mu_2 \vect{x}_2 + \mu_3 \vect{x}_3 \in C \). Since this point and \( \vect{x}_1 \) are in \( C \), it follows that \( \vect{y} \in C \).
+
+
+\section*{Question 2} 
+A set is convex if and only if its intersection with an arbitrary line \( \{\vect{x}^+ + t\vect{v} \mid t \in \Real\} \) is convex.
+
+\noindent \textbf{(a)} We have
+\[
+(\vect{x}^+ + t\vect{v})^T \mat{A} (\vect{x}^+ + t\vect{v}) + \vect{b}^T (\vect{x}^+ + t\vect{v}) + c = \alpha t^2 + \beta t + \gamma,
+\]
+where
+\[
+\alpha = \vect{v}^T \mat{A} \vect{v}, \quad \beta = \vect{b}^T \vect{v} + 2\vect{x}^{+T} \mat{A} \vect{v}, \quad \gamma = c + \vect{b}^T \vect{x}^+ + \vect{x}^{+T} \mat{A} \vect{x}^+.
+\]
+The intersection of \( C \) with the line defined by \( \vect{x}^+ \) and \( \vect{v} \) is the set
+\[
+\{\vect{x}^+ + t\vect{v} \mid \alpha t^2 + \beta t + \gamma \leq 0\},
+\]
+which is convex if \( \alpha \geq 0 \). This is true for any \( \vect{v} \), if \( \vect{v}^T \mat{A} \vect{v} \geq 0 \) for all \( \vect{v} \), i.e., \( \mat{A} \succeq 0 \).
+
+The converse does not hold; for example, take \( \mat{A} = -1 \), \( \vect{b} = 0 \), \( c = -1 \). Then \( \mat{A} \not\succeq 0 \), but \( C = \Real \) is convex.
+
+\noindent \textbf{(b)} Let \( H = \{\vect{x} \mid \vect{g}^T \vect{x} + h = 0\} \). We define \( \alpha \), \( \beta \), and \( \gamma \) as in the solution of part (a), and, in addition,
+\[
+\delta = \vect{g}^T \vect{v}, \quad \epsilon = \vect{g}^T \vect{x}^+ + h.
+\]
+Without loss of generality, we can assume that \( \vect{x}^+ \in H \), i.e., \( \epsilon = 0 \). The intersection of \( C \cap H \) with the line defined by \( \vect{x}^+ \) and \( \vect{v} \) is
+\[
+\{\vect{x}^+ + t\vect{v} \mid \alpha t^2 + \beta t + \gamma \leq 0, \delta t = 0\}.
+\]
+If \( \delta = \vect{g}^T \vect{v} \neq 0 \), the intersection is the singleton \( \{\vect{x}^+\} \) if \( \gamma \leq 0 \), or it is empty. In either case, it is a convex set. If \( \delta = \vect{g}^T \vect{v} = 0 \), the set reduces to
+\[
+\{\vect{x}^+ + t\vect{v} \mid \alpha t^2 + \beta t + \gamma \leq 0\},
+\]
+which is convex if \( \alpha \geq 0 \). Therefore, \( C \cap H \) is convex if
+\[
+\vect{g}^T \vect{v} = 0 \implies \vect{v}^T \mat{A} \vect{v} \geq 0. \quad \text{(2.10.A)}
+\]
+This is true if there exists \( \lambda \) such that \( \mat{A} + \lambda \vect{g} \vect{g}^T \succeq 0 \); then (2.10.A) holds, because
+\[
+\vect{v}^T \mat{A} \vect{v} = \vect{v}^T (\mat{A} + \lambda \vect{g} \vect{g}^T) \vect{v} \geq 0
+\]
+for all \( \vect{v} \) satisfying \( \vect{g}^T \vect{v} = 0 \).
+
+Again, the converse is not true.
+
+\section*{Question 3}
+\textbf{Solution a.} This is Jensen’s inequality with \( \lambda = \frac{b - x}{b - a} \).
+
+\noindent \textbf{Solution b.} We obtain the first inequality by subtracting \( f(a) \) from both sides of the inequality in (a). The second inequality follows from subtracting \( f(b) \). Geometrically, the inequalities mean that the slope of the line segment between \( (a, f(a)) \) and \( (b, f(b)) \) is larger than the slope of the segment between \( (a, f(a)) \) and \( (x, f(x)) \), and smaller than the slope of the segment between \( (x, f(x)) \) and \( (b, f(b)) \).
+
+\noindent \textbf{Solution c.} This follows from (b) by taking the limit for \( x \to a \) on both sides of the first inequality, and by taking the limit for \( x \to b \) on both sides of the second inequality.
+
+\noindent \textbf{Solution d.} From part (c),
+\[
+\frac{f'(b) - f'(a)}{b - a} \geq 0;
+\]
+and taking the limit for \( b \to a \) shows that \( f''(a) \geq 0 \).
+
+\section*{Question 4}
+
+
+
+\noindent \textbf{(a)} \( f(x) = e^x - 1 \) on \( \Real \).
+
+\textbf{Solution.} Strictly convex, and therefore quasiconvex. Also quasiconcave but not concave.
+
+\noindent \textbf{(b)} \( f(x_1, x_2) = x_1 x_2 \) on \( \Real^2_{++} \).
+
+\textbf{Solution.} The Hessian of \( f \) is
+\[
+\nabla^2 f(\vect{x}) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
+\]
+which is neither positive semidefinite nor negative semidefinite. Therefore, \( f \) is neither convex nor concave. It is quasiconcave, since its superlevel sets
+\[
+\{ (x_1, x_2) \in \Real^2_{++} \mid x_1 x_2 \geq \alpha \}
+\]
+are convex. It is not quasiconvex.
+
+\noindent \textbf{(c)} \( f(x_1, x_2) = \frac{1}{x_1 x_2} \) on \( \Real^2_{++} \).
+
+\textbf{Solution.} The Hessian of \( f \) is
+\[
+\nabla^2 f(\vect{x}) = \frac{1}{x_1 x_2} \begin{pmatrix} \frac{2}{x_1^2} & \frac{1}{x_1 x_2} \\ \frac{1}{x_1 x_2} & \frac{2}{x_2^2} \end{pmatrix} \succeq 0.
+\]
+Therefore, \( f \) is convex and quasiconvex. It is not quasiconcave or concave.
+
+\noindent \textbf{(d)} \( f(x_1, x_2) = \frac{x_1}{x_2} \) on \( \Real^2_{++} \).
+
+\textbf{Solution.} The Hessian of \( f \) is
+\[
+\nabla^2 f(\vect{x}) = \begin{pmatrix} 0 & -\frac{1}{x_2^2} \\ -\frac{1}{x_2^2} & \frac{2x_1}{x_2^3} \end{pmatrix},
+\]
+which is neither positive semidefinite nor negative semidefinite. Therefore, \( f \) is neither convex nor concave. It is quasiconvex and quasiconcave (i.e., quasilinear), since the sublevel and superlevel sets are halfspaces.
+
+\noindent \textbf{(e)} \( f(x_1, x_2) = \frac{x_1^2}{x_2} \) on \( \Real \times \Real_{++} \).
+
+\textbf{Solution.} \( f \) is convex, as mentioned on page 72. (See also figure 3.3). This is easily verified by working out the Hessian:
+\[
+\nabla^2 f(\vect{x}) = \begin{pmatrix} \frac{2}{x_2} & -\frac{2x_1}{x_2^2} \\ -\frac{2x_1}{x_2^2} & \frac{2x_1^2}{x_2^3} \end{pmatrix} = \frac{2}{x_2} \begin{pmatrix} 1 \\ -\frac{x_1}{x_2} \end{pmatrix} \begin{pmatrix} 1 & -\frac{x_1}{x_2} \end{pmatrix} \succeq 0.
+\]
+Therefore, \( f \) is convex and quasiconvex. It is not concave or quasiconcave (see the figure).
+
+\noindent \textbf{(f)} \( f(x_1, x_2) = x_1^\alpha x_2^{1-\alpha} \), where \( 0 \leq \alpha \leq 1 \), on \( \Real^2_{++} \).
+
+\textbf{Solution.} Concave and quasiconcave. The Hessian is
+\[
+\nabla^2 f(\vect{x}) = \begin{pmatrix} \alpha(\alpha - 1)x_1^{\alpha-2}x_2^{1-\alpha} & \alpha(1-\alpha)x_1^{\alpha-1}x_2^{-\alpha} \\ \alpha(1-\alpha)x_1^{\alpha-1}x_2^{-\alpha} & (1-\alpha)(-\alpha)x_1^\alpha x_2^{-\alpha-1} \end{pmatrix}
+\]
+\[
+= \alpha(1-\alpha)x_1^\alpha x_2^{1-\alpha} \begin{pmatrix} -\frac{1}{x_1^2} & \frac{1}{x_1x_2} \\ \frac{1}{x_1x_2} & -\frac{1}{x_2^2} \end{pmatrix}
+\]
+\[
+= -\alpha(1-\alpha)x_1^\alpha x_2^{1-\alpha} \begin{pmatrix} \frac{1}{x_1} \\ -\frac{1}{x_2} \end{pmatrix} \begin{pmatrix} \frac{1}{x_1} & -\frac{1}{x_2} \end{pmatrix}^T \preceq 0.
+\]
+\( f \) is not convex or quasiconvex.
+
+
+
+\section*{Question 5}
+
+\textbf{Solution.}
+
+\noindent \textbf{(a)} The feasible set is the interval \([2, 4]\). The (unique) optimal point is \( x^\star = 2 \), and the optimal value is \( p^\star = 5 \).
+
+The plot shows \( f_0 \) and \( f_1 \).
+
+\noindent \textbf{(b)} The Lagrangian is
+\[
+L(x, \lambda) = (1 + \lambda)x^2 - 6\lambda x + (1 + 8\lambda).
+\]
+The plot shows the Lagrangian \( L(x, \lambda) = f_0 + \lambda f_1 \) as a function of \( x \) for different values of \( \lambda \geq 0 \). Note that the minimum value of \( L(x, \lambda) \) over \( x \) (i.e., \( g(\lambda) \)) is always less than \( p^\star \). It increases as \( \lambda \) varies from 0 toward 2, reaches its maximum at \( \lambda = 2 \), and then decreases again as \( \lambda \) increases above 2. We have equality \( p^\star = g(\lambda) \) for \( \lambda = 2 \).
+
+For \( \lambda > -1 \), the Lagrangian reaches its minimum at 
+\[
+\tilde{x} = \frac{3\lambda}{1 + \lambda}.
+\]
+For \( \lambda \leq -1 \), it is unbounded below. Thus,
+\[
+g(\lambda) = \begin{cases}
+-\frac{9\lambda^2}{1 + \lambda} + 1 + 8\lambda & \text{if } \lambda > -1, \\
+-\infty & \text{if } \lambda \leq -1.
+\end{cases}
+\]
+
+
+\noindent \textbf{(c)} The Lagrange dual problem is
+\[
+\text{maximize} \quad -\frac{9\lambda^2}{1 + \lambda} + 1 + 8\lambda \quad \text{subject to} \quad \lambda \geq 0.
+\]
+The dual optimum occurs at \( \lambda = 2 \), with \( d^\star = 5 \). So for this example, we can directly observe that strong duality holds (as it must — Slater’s constraint qualification is satisfied).
+
+
+
+
+
+
+
+
+\section*{Question 6}
+
+\noindent \textbf{(a)} The Lagrangian is
+\[
+L(\vect{x}, \vect{\nu}) = \| \mat{A} \vect{x} - \vect{b} \|_2^2 + \vect{\nu}^T (\mat{G} \vect{x} - \vect{h}),
+\]
+which expands to
+\[
+L(\vect{x}, \vect{\nu}) = \vect{x}^T \mat{A}^T \mat{A} \vect{x} + (\mat{G}^T \vect{\nu} - 2\mat{A}^T \vect{b})^T \vect{x} - \vect{\nu}^T \vect{h}.
+\]
+The minimizer is
+\[
+\vect{x} = -\frac{1}{2} (\mat{A}^T \mat{A})^{-1} (\mat{G}^T \vect{\nu} - 2\mat{A}^T \vect{b}).
+\]
+The dual function is
+\[
+g(\vect{\nu}) = -\frac{1}{4} (\mat{G}^T \vect{\nu} - 2\mat{A}^T \vect{b})^T (\mat{A}^T \mat{A})^{-1} (\mat{G}^T \vect{\nu} - 2\mat{A}^T \vect{b}) - \vect{\nu}^T \vect{h}.
+\]
+
+\noindent \textbf{(b)} The optimality conditions are
+\[
+2\mat{A}^T (\mat{A} \vect{x}^\star - \vect{b}) + \mat{G}^T \vect{\nu}^\star = 0, \quad \mat{G} \vect{x}^\star = \vect{h}.
+\]
+
+\noindent \textbf{(c)} From the first equation,
+\[
+\vect{x}^\star = (\mat{A}^T \mat{A})^{-1} \left( \mat{A}^T \vect{b} - \frac{1}{2} \mat{G}^T \vect{\nu}^\star \right).
+\]
+Plugging this expression for \( \vect{x}^\star \) into the second equation gives
+\[
+\mat{G} (\mat{A}^T \mat{A})^{-1} \mat{A}^T \vect{b} - \frac{1}{2} \mat{G} (\mat{A}^T \mat{A})^{-1} \mat{G}^T \vect{\nu}^\star = \vect{h},
+\]
+i.e.,
+\[
+\vect{\nu}^\star = -2 \left( \mat{G} (\mat{A}^T \mat{A})^{-1} \mat{G}^T \right)^{-1} \left( \vect{h} - \mat{G} (\mat{A}^T \mat{A})^{-1} \mat{A}^T \vect{b} \right).
+\]
+Substituting this into the expression for \( \vect{x}^\star \) gives an analytical expression for \( \vect{x}^\star \).
+
+\end{document}

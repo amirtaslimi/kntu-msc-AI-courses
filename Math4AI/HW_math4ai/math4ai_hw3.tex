@@ -1,0 +1,456 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{authblk}
+
+\title{Math4 AI HW3}
+\author{AmirHossein Taslimi}
+\affil{K. N. Toosi University of Technology}
+
+\maketitle
+
+% Define macros
+\newcommand{\scalar}[1]{\mathit{#1}} % Scalars
+\newcommand{\vect}[1]{\mathbf{#1}} % vects
+\newcommand{\matrixx}[1]{\mathbf{#1}} % Matrices
+\newcommand{\reals}{\mathbb{R}} % Real numbers
+
+\begin{document}
+
+
+
+\section*{Solutions}
+
+\subsection*{Question 3}
+
+\subsubsection*{Proof}
+To confirm that \(\langle \vect{u}, \vect{v} \rangle_{\matrixx{A}}\) is an inner product, we verify the following properties:
+
+\paragraph{1. Positivity:}
+For any \(\vect{u} \in \reals^n\),
+\[
+\langle \vect{u}, \vect{u} \rangle_{\matrixx{A}} = \vect{u}^\top \matrixx{A} \vect{u}.
+\]
+Since \(\matrixx{A}\) is positive definite, we have \(\vect{u}^\top \matrixx{A} \vect{u} > 0\) for all \(\vect{u} \neq \vect{0}\), and \(\vect{u}^\top \matrixx{A} \vect{u} = 0\) if and only if \(\vect{u} = \vect{0}\).
+
+\paragraph{2. Symmetry:}
+For any \(\vect{u}, \vect{v} \in \reals^n\),
+\[
+\langle \vect{u}, \vect{v} \rangle_{\matrixx{A}} = \vect{u}^\top \matrixx{A} \vect{v}.
+\]
+Since \(\matrixx{A}\) is symmetric, \(\vect{u}^\top \matrixx{A} \vect{v} = \vect{v}^\top \matrixx{A} \vect{u}\). Hence,
+\[
+\langle \vect{u}, \vect{v} \rangle_{\matrixx{A}} = \langle \vect{v}, \vect{u} \rangle_{\matrixx{A}}.
+\]
+
+\paragraph{3. Linearity:}
+For any \(\vect{u}, \vect{v}, \vect{w} \in \reals^n\) and scalars \(\scalar{\alpha}, \scalar{\beta} \in \reals\),
+\[
+\langle \scalar{\alpha} \vect{u} + \scalar{\beta} \vect{v}, \vect{w} \rangle_{\matrixx{A}} = (\scalar{\alpha} \vect{u} + \scalar{\beta} \vect{v})^\top \matrixx{A} \vect{w}.
+\]
+Using the distributive property of matrix multiplication,
+\[
+(\scalar{\alpha} \vect{u} + \scalar{\beta} \vect{v})^\top \matrixx{A} \vect{w} = \scalar{\alpha} (\vect{u}^\top \matrixx{A} \vect{w}) + \scalar{\beta} (\vect{v}^\top \matrixx{A} \vect{w}),
+\]
+which equals
+\[
+\scalar{\alpha} \langle \vect{u}, \vect{w} \rangle_{\matrixx{A}} + \scalar{\beta} \langle \vect{v}, \vect{w} \rangle_{\matrixx{A}}.
+\]
+
+\paragraph{4. Non-degeneracy:}
+If \(\langle \vect{u}, \vect{u} \rangle_{\matrixx{A}} = 0\), then \(\vect{u}^\top \matrixx{A} \vect{u} = 0\). Since \(\matrixx{A}\) is positive definite, this implies \(\vect{u} = \vect{0}\).
+
+Thus, \(\langle \vect{u}, \vect{v} \rangle_{\matrixx{A}}\) satisfies all the properties of an inner product.
+
+\subsection*{Question 4}
+
+
+\subsubsection*{Proof}
+1. From the SVD, \(\matrixx{A} = \matrixx{U} \matrixx{\Sigma} \matrixx{V}^\top\), where:
+    \begin{itemize}
+        \item \(\matrixx{U}, \matrixx{V}\) are orthogonal matrices (\(\matrixx{U}^\top \matrixx{U} = \matrixx{I}\), \(\matrixx{V}^\top \matrixx{V} = \matrixx{I}\)),
+        \item \(\matrixx{\Sigma}\) is a diagonal matrix with singular values.
+    \end{itemize}
+
+2. Taking the determinant of both sides:
+\[
+\det(\matrixx{A}) = \det(\matrixx{U}) \det(\matrixx{\Sigma}) \det(\matrixx{V}^\top).
+\]
+Since \(\det(\matrixx{V}^\top) = \det(\matrixx{V})\), we have:
+\[
+\det(\matrixx{A}) = \det(\matrixx{U}) \det(\matrixx{\Sigma}) \det(\matrixx{V}).
+\]
+
+3. The singular values in \(\matrixx{\Sigma}\) are positive, so \(\det(\matrixx{\Sigma}) > 0\). Thus:
+\[
+\text{sign}(\det(\matrixx{A})) = \det(\matrixx{U}) \det(\matrixx{V}).
+\]
+
+\subsection*{Question 5}
+
+
+\subsubsection*{Proof}
+1. Since \(\matrixx{A}\) is symmetric and positive definite, it admits the eigenvalue decomposition:
+\[
+\matrixx{A} = \matrixx{V} \matrixx{\Lambda} \matrixx{V}^\top,
+\]
+where:
+    \begin{itemize}
+        \item \(\matrixx{V}\) is an orthogonal matrix (\(\matrixx{V}^\top = \matrixx{V}^{-1}\)),
+        \item \(\matrixx{\Lambda}\) is a diagonal matrix with positive eigenvalues.
+    \end{itemize}
+2. The singular value decomposition of \(\matrixx{A}\) is:
+\[
+\matrixx{A} = \matrixx{V} \matrixx{\Sigma} \matrixx{V}^\top,
+\]
+where \(\matrixx{\Sigma}\) contains the singular values of \(\matrixx{A}\). Since \(\matrixx{A}\) is positive definite, its eigenvalues are positive, and the singular values are identical to the eigenvalues.
+
+3. Therefore:
+\[
+\matrixx{\Sigma} = \matrixx{\Lambda},
+\]
+and the eigenvalue decomposition and singular value decomposition are identical.
+
+
+\subsection*{Question 6}
+
+
+\subsubsection*{Proof}
+
+To obtain the Singular Value Decomposition (SVD) of a symmetric matrix \(\matrixx{A} \in \reals^{n \times n}\) from its eigenvalue decomposition, the following steps are used:
+
+1. **Eigenvalue Decomposition:**
+   The eigenvalue decomposition of \(\matrixx{A}\) is given by:
+   \[
+   \matrixx{A} = \matrixx{V} \boldsymbol{\Lambda} \matrixx{V}^\top,
+   \]
+   where:
+   \begin{itemize}
+       \item \(\matrixx{V} \in \reals^{n \times n}\) is an orthogonal matrix whose columns are eigenvectors of \(\matrixx{A}\),
+       \item \(\boldsymbol{\Lambda} = \text{diag}(\lambda_1, \lambda_2, \dots, \lambda_n)\) is a diagonal matrix containing the eigenvalues of \(\matrixx{A}\), which may include negative entries.
+   \end{itemize}
+
+2. **Singular Value Decomposition:**
+   The SVD of \(\matrixx{A}\) is written as:
+   \[
+   \matrixx{A} = \matrixx{U} \boldsymbol{\Sigma} \matrixx{U}^\top,
+   \]
+   where:
+   \begin{itemize}
+       \item \(\matrixx{U} \in \reals^{n \times n}\) is an orthogonal matrix,
+       \item \(\boldsymbol{\Sigma} = \text{diag}(\sigma_1, \sigma_2, \dots, \sigma_n)\) is a diagonal matrix containing the singular values \(\sigma_i = |\lambda_i|\) of \(\matrixx{A}\).
+   \end{itemize}
+
+3. **Procedure to Obtain SVD:**
+   To compute the SVD from the eigenvalue decomposition:
+   \begin{enumerate}
+       \item Compute the **sign matrix** \(\matrixx{S}\), defined as:
+       \[
+       \matrixx{S} = \text{diag}(\text{sgn}(\lambda_1), \text{sgn}(\lambda_2), \dots, \text{sgn}(\lambda_n)),
+       \]
+       where:
+       \[
+       \text{sgn}(\lambda_i) =
+       \begin{cases}
+           1 & \text{if } \lambda_i > 0, \\
+           0 & \text{if } \lambda_i = 0, \\
+           -1 & \text{if } \lambda_i < 0.
+       \end{cases}
+       \]
+       \item Define the diagonal matrix of singular values:
+       \[
+       \boldsymbol{\Sigma} = |\boldsymbol{\Lambda}| = \text{diag}(|\lambda_1|, |\lambda_2|, \dots, |\lambda_n|).
+       \]
+       \item Adjust the orthogonal eigenvector matrix \(\matrixx{V}\) to form \(\matrixx{U}\) using the sign matrix:
+       \[
+       \matrixx{U} = \matrixx{V} \matrixx{S}.
+       \]
+   \end{enumerate}
+
+4. **Final SVD:**
+   Substituting back, the SVD of \(\matrixx{A}\) is given by:
+   \[
+   \matrixx{A} = \matrixx{U} \boldsymbol{\Sigma} \matrixx{U}^\top,
+   \]
+   where:
+   \begin{itemize}
+       \item \(\matrixx{U} = \matrixx{V} \matrixx{S}\),
+       \item \(\boldsymbol{\Sigma} = |\boldsymbol{\Lambda}|\).
+   \end{itemize}
+
+This construction ensures that all entries of \(\boldsymbol{\Sigma}\) (the singular values) are non-negative.
+
+
+
+
+
+
+
+\subsection*{Question 8}
+
+
+\subsubsection*{Proof}
+
+\subsubsection*{Part (a): Prove that \( \text{inner}(A, B) = \text{trace}(A^T B) = \text{trace}(B^T A) = \text{trace}(AB^T) \)}
+
+The dot product of two matrices \( A, B \in \mathbb{R}^{m \times n} \) is defined as:
+\[
+\text{inner}(A, B) = \sum_{i=1}^m \sum_{j=1}^n A_{ij} B_{ij}.
+\]
+
+1. **Expanding \( \text{trace}(A^T B) \):**
+
+   Recall that the trace of a matrix is the sum of its diagonal elements. For \( A^T B \), the diagonal element at position \( (i, i) \) is:
+   \[
+   (A^T B)_{ii} = \sum_{k=1}^n (A^T)_{ik} B_{ki} = \sum_{k=1}^n A_{ki} B_{ki}.
+   \]
+   Thus:
+   \[
+   \text{trace}(A^T B) = \sum_{i=1}^m \sum_{k=1}^n A_{ki} B_{ki}.
+   \]
+   Since \( \text{inner}(A, B) = \sum_{i=1}^m \sum_{j=1}^n A_{ij} B_{ij} \), we can relabel \( i \to k \) and \( j \to i \), so:
+   \[
+   \text{inner}(A, B) = \text{trace}(A^T B).
+   \]
+
+2. **Expanding \( \text{trace}(B^T A) \):**
+
+   By similar reasoning, the diagonal element of \( B^T A \) is:
+   \[
+   (B^T A)_{ii} = \sum_{k=1}^n (B^T)_{ik} A_{ki} = \sum_{k=1}^n B_{ki} A_{ki}.
+   \]
+   Thus:
+   \[
+   \text{trace}(B^T A) = \sum_{i=1}^m \sum_{k=1}^n B_{ki} A_{ki} = \text{trace}(A^T B),
+   \]
+   since addition and multiplication commute in scalar terms.
+
+3. **Expanding \( \text{trace}(AB^T) \):**
+
+   For \( AB^T \), the diagonal element at \( (i, i) \) is:
+   \[
+   (AB^T)_{ii} = \sum_{k=1}^n A_{ik} (B^T)_{ki} = \sum_{k=1}^n A_{ik} B_{ik}.
+   \]
+   Thus:
+   \[
+   \text{trace}(AB^T) = \sum_{i=1}^m \sum_{k=1}^n A_{ik} B_{ik}.
+   \]
+   Again, this equals \( \text{inner}(A, B) \).
+
+Hence, we have shown that:
+\[
+\text{inner}(A, B) = \text{trace}(A^T B) = \text{trace}(B^T A) = \text{trace}(AB^T).
+\]
+
+\subsubsection*{Part (b): Prove that \( \text{inner}(UV, W) = \text{inner}(V, U^T W) = \text{inner}(U, WV^T) \)}
+
+Let \( U \in \mathbb{R}^{m \times p}, V \in \mathbb{R}^{p \times n}, W \in \mathbb{R}^{m \times n} \).
+
+1. **Expanding \( \text{inner}(UV, W) \):**
+
+   The element-wise dot product is:
+   \[
+   \text{inner}(UV, W) = \sum_{i=1}^m \sum_{j=1}^n (UV)_{ij} W_{ij}.
+   \]
+   The entry \( (UV)_{ij} \) is:
+   \[
+   (UV)_{ij} = \sum_{k=1}^p U_{ik} V_{kj}.
+   \]
+   Substituting this into \( \text{inner}(UV, W) \):
+   \[
+   \text{inner}(UV, W) = \sum_{i=1}^m \sum_{j=1}^n \left( \sum_{k=1}^p U_{ik} V_{kj} \right) W_{ij}.
+   \]
+   Rearrange the summations:
+   \[
+   \text{inner}(UV, W) = \sum_{k=1}^p \sum_{i=1}^m \sum_{j=1}^n U_{ik} V_{kj} W_{ij}.
+   \]
+
+2. **Expanding \( \text{inner}(V, U^T W) \):**
+
+   For \( U^T W \), the entry at \( (k, j) \) is:
+   \[
+   (U^T W)_{kj} = \sum_{i=1}^m U_{ik} W_{ij}.
+   \]
+   Substituting into \( \text{inner}(V, U^T W) \):
+   \[
+   \text{inner}(V, U^T W) = \sum_{k=1}^p \sum_{j=1}^n V_{kj} (U^T W)_{kj}.
+   \]
+   Substituting \( (U^T W)_{kj} = \sum_{i=1}^m U_{ik} W_{ij} \):
+   \[
+   \text{inner}(V, U^T W) = \sum_{k=1}^p \sum_{j=1}^n \sum_{i=1}^m V_{kj} U_{ik} W_{ij}.
+   \]
+   Rearrange the terms:
+   \[
+   \text{inner}(V, U^T W) = \sum_{k=1}^p \sum_{i=1}^m \sum_{j=1}^n U_{ik} V_{kj} W_{ij}.
+   \]
+
+   This matches \( \text{inner}(UV, W) \).
+
+3. **Expanding \( \text{inner}(U, WV^T) \):**
+
+   For \( WV^T \), the entry at \( (i, k) \) is:
+   \[
+   (WV^T)_{ik} = \sum_{j=1}^n W_{ij} V_{kj}.
+   \]
+   Substituting into \( \text{inner}(U, WV^T) \):
+   \[
+   \text{inner}(U, WV^T) = \sum_{i=1}^m \sum_{k=1}^p U_{ik} (WV^T)_{ik}.
+   \]
+   Substituting \( (WV^T)_{ik} = \sum_{j=1}^n W_{ij} V_{kj} \):
+   \[
+   \text{inner}(U, WV^T) = \sum_{i=1}^m \sum_{k=1}^p \sum_{j=1}^n U_{ik} W_{ij} V_{kj}.
+   \]
+   Rearrange the terms:
+   \[
+   \text{inner}(U, WV^T) = \sum_{k=1}^p \sum_{i=1}^m \sum_{j=1}^n U_{ik} V_{kj} W_{ij}.
+   \]
+
+   This matches \( \text{inner}(UV, W) \).
+
+Thus, we have shown that:
+\[
+\text{inner}(UV, W) = \text{inner}(V, U^T W) = \text{inner}(U, WV^T).
+\]
+
+
+
+
+
+
+
+
+
+\subsection*{Question 10}
+
+
+\subsubsection*{Proof}
+
+Frobenius Norm:
+   The Frobenius norm of a matrix \(\matrixx{A} \in \reals^{m \times n}\) is defined as:
+   \[
+   \|\matrixx{A}\|_F = \sqrt{\sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2}.
+   \]
+
+Key Property:
+   The Frobenius norm can also be expressed using the matrix inner product:
+   \[
+   \|\matrixx{A}\|_F^2 = \text{tr}(\matrixx{A}^\top \matrixx{A}),
+   \]
+   where \(\text{tr}(\cdot)\) denotes the trace.
+
+Proof of Unitary Invariance:
+   Let \(\matrixx{U}\) and \(\matrixx{V}\) be orthogonal matrices. Consider the Frobenius norm of \(\matrixx{U} \matrixx{A} \matrixx{V}\):
+   \[
+   \|\matrixx{U} \matrixx{A} \matrixx{V}\|_F^2 = \text{tr}((\matrixx{U} \matrixx{A} \matrixx{V})^\top (\matrixx{U} \matrixx{A} \matrixx{V})).
+   \]
+
+   Using the properties of the transpose and trace:
+   \[
+   (\matrixx{U} \matrixx{A} \matrixx{V})^\top = \matrixx{V}^\top \matrixx{A}^\top \matrixx{U}^\top,
+   \]
+   so:
+   \[
+   \|\matrixx{U} \matrixx{A} \matrixx{V}\|_F^2 = \text{tr}(\matrixx{V}^\top \matrixx{A}^\top \matrixx{U}^\top \matrixx{U} \matrixx{A} \matrixx{V}).
+   \]
+
+   Since \(\matrixx{U}\) and \(\matrixx{V}\) are orthogonal, \(\matrixx{U}^\top \matrixx{U} = \matrixx{I}\) and \(\matrixx{V}^\top \matrixx{V} = \matrixx{I}\). Thus:
+   \[
+   \|\matrixx{U} \matrixx{A} \matrixx{V}\|_F^2 = \text{tr}(\matrixx{A}^\top \matrixx{A}) = \|\matrixx{A}\|_F^2.
+   \]
+
+   Taking the square root, we conclude:
+   \[
+   \|\matrixx{U} \matrixx{A} \matrixx{V}\|_F = \|\matrixx{A}\|_F.
+   \]
+
+   Therefore, the Frobenius norm is unitarily invariant.
+
+
+
+
+\subsection*{Question 13}
+
+
+\subsubsection*{Proof}
+
+
+We want to prove that
+\[
+\langle \text{diag}(\matrixx{A}), \vect{x} \rangle = \langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle,
+\]
+where \( \matrixx{A} \) is a matrix, \( \vect{x} \) is a vector, and the inner product \( \langle \cdot, \cdot \rangle \) denotes the standard inner product.
+
+Left-hand side:
+The left-hand side is \( \langle \text{diag}(\matrixx{A}), \vect{x} \rangle \). Here, \( \text{diag}(\matrixx{A}) \) represents a vector formed by taking the diagonal elements of the matrix \( \matrixx{A} \). Denote the matrix \( \matrixx{A} \) as:
+\[
+\matrixx{A} = \begin{bmatrix} 
+\scalar{a_{11}} & \scalar{a_{12}} & \cdots & \scalar{a_{1n}} \\
+\scalar{a_{21}} & \scalar{a_{22}} & \cdots & \scalar{a_{2n}} \\
+\vdots & \vdots & \ddots & \vdots \\
+\scalar{a_{n1}} & \scalar{a_{n2}} & \cdots & \scalar{a_{nn}}
+\end{bmatrix}.
+\]
+Then, the vector \( \text{diag}(\matrixx{A}) \) is:
+\[
+\text{diag}(\matrixx{A}) = \begin{bmatrix} \scalar{a_{11}} \\ \scalar{a_{22}} \\ \vdots \\ \scalar{a_{nn}} \end{bmatrix}.
+\]
+Now, the inner product \( \langle \text{diag}(\matrixx{A}), \vect{x} \rangle \) is:
+\[
+\langle \text{diag}(\matrixx{A}), \vect{x} \rangle = \sum_{i=1}^{n} \scalar{a_{ii}} x_i.
+\]
+
+Right-hand side:
+The right-hand side is \( \langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle \). The matrix \( \text{Diag}(\vect{x}) \) is a diagonal matrix with the entries of the vector \( \vect{x} \) along the diagonal:
+\[
+\text{Diag}(\vect{x}) = \begin{bmatrix} 
+x_1 & 0 & \cdots & 0 \\
+0 & x_2 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & x_n
+\end{bmatrix}.
+\]
+The inner product \( \langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle \) is defined as:
+\[
+\langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle = \text{Tr}(\matrixx{A}^\top \text{Diag}(\vect{x})).
+\]
+We compute \( \matrixx{A}^\top \text{Diag}(\vect{x}) \), where \( \matrixx{A}^\top \) is the transpose of \( \matrixx{A} \). The transpose \( \matrixx{A}^\top \) is:
+\[
+\matrixx{A}^\top = \begin{bmatrix} 
+\scalar{a_{11}} & \scalar{a_{21}} & \cdots & \scalar{a_{n1}} \\
+\scalar{a_{12}} & \scalar{a_{22}} & \cdots & \scalar{a_{n2}} \\
+\vdots & \vdots & \ddots & \vdots \\
+\scalar{a_{1n}} & \scalar{a_{2n}} & \cdots & \scalar{a_{nn}}
+\end{bmatrix}.
+\]
+Multiplying \( \matrixx{A}^\top \) with \( \text{Diag}(\vect{x}) \) results in:
+\[
+\matrixx{A}^\top \text{Diag}(\vect{x}) = \begin{bmatrix} 
+\scalar{a_{11}} x_1 & \scalar{a_{12}} x_2 & \cdots & \scalar{a_{1n}} x_n \\
+\scalar{a_{21}} x_1 & \scalar{a_{22}} x_2 & \cdots & \scalar{a_{2n}} x_n \\
+\vdots & \vdots & \ddots & \vdots \\
+\scalar{a_{n1}} x_1 & \scalar{a_{n2}} x_2 & \cdots & \scalar{a_{nn}} x_n
+\end{bmatrix}.
+\]
+The trace of this matrix is:
+\[
+\text{Tr}(\matrixx{A}^\top \text{Diag}(\vect{x})) = \sum_{i=1}^{n} \scalar{a_{ii}} x_i.
+\]
+
+Conclusion:
+Since both sides are equal:
+\[
+\langle \text{diag}(\matrixx{A}), \vect{x} \rangle = \sum_{i=1}^{n} \scalar{a_{ii}} x_i = \text{Tr}(\matrixx{A}^\top \text{Diag}(\vect{x})) = \langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle,
+\]
+we have shown that:
+\[
+\langle \text{diag}(\matrixx{A}), \vect{x} \rangle = \langle \matrixx{A}, \text{Diag}(\vect{x}) \rangle.
+\]
+
+Thus, \( \text{diag}(\matrixx{A}) \) and \( \text{Diag}(\vect{x}) \) are adjoint operators.
+
+\end{document}
+
+
+
+
+
+

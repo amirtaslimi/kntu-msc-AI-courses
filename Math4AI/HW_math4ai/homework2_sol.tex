@@ -1,0 +1,243 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{authblk}
+% Macros for sets, scalars, vectors, and matrices
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\scalar}[1]{#1}                % Scalars: italic letters
+\newcommand{\vect}[1]{\mathbf{#1}}         % Vectors: bold lowercase letters
+\newcommand{\mat}[1]{\mathbf{#1}}          % Matrices: bold uppercase letters
+\newcommand{\colspace}[1]{\mathcal{C}(#1)} % Column space notation
+
+
+% Theorem Environments
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proofthm}{Proof}
+
+\title{Homework 2}
+\author{AmirHossein Taslimi}
+\date{\today}
+\affil{K. N. Toosi University of Technology}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Question 2}
+\textbf{Proof:}
+
+1. Since $\vect{x}_1, \vect{x}_2, \dots, \vect{x}_n$ form a basis for $\Real^n$, any vector $\vect{v} \in \Real^n$ can be written as a linear combination of these basis vectors: 
+   \[
+   \vect{v} = c_1 \vect{x}_1 + c_2 \vect{x}_2 + \dots + c_n \vect{x}_n
+   \]
+   for some scalars $c_1, c_2, \dots, c_n$.
+
+2. Applying $\mat{A}$ to $\vect{v}$, we have:
+   \[
+   \mat{A} \vect{v} = \mat{A} (c_1 \vect{x}_1 + c_2 \vect{x}_2 + \dots + c_n \vect{x}_n) = c_1 \mat{A} \vect{x}_1 + c_2 \mat{A} \vect{x}_2 + \dots + c_n \mat{A} \vect{x}_n
+   \]
+
+3. Since $\mat{A} \vect{x}_i = 0$ for each $i = 1, 2, \dots, n$, it follows that:
+   \[
+   \mat{A} \vect{v} = c_1 \cdot 0 + c_2 \cdot 0 + \dots + c_n \cdot 0 = 0
+   \]
+
+4. Since $\mat{A} \vect{v} = 0$ for all $\vect{v} \in \Real^n$, $\mat{A}$ must be the zero matrix. Thus, 
+   \[
+   \mat{A} = 0_{m \times n}.
+   \]
+
+This completes the proof.
+
+
+
+\section*{Question 8}
+
+\textbf{Proof:}
+
+1. Since $\mat{B}$ has full row rank, its rows are linearly independent. 
+
+2. To show that $\colspace{\mat{A}} \subseteq \colspace{\mat{A}\mat{B}}$:
+   - Let $\vect{y} \in \colspace{\mat{A}}$, so there exists some $\vect{x} \in \Real^n$ such that $\vect{y} = \mat{A} \vect{x}$.
+   - Since $\mat{B}$ has full row rank, for any $\vect{x} \in \Real^n$, there exists a vector $\vect{z} \in \Real^p$ such that $\vect{x} = \mat{B} \vect{z}$.
+   - Thus, $\vect{y} = \mat{A} \vect{x} = \mat{A}(\mat{B} \vect{z}) = (\mat{A}\mat{B}) \vect{z}$, which implies that $\vect{y} \in \colspace{\mat{A}\mat{B}}$.
+   - Therefore, $\colspace{\mat{A}} \subseteq \colspace{\mat{A}\mat{B}}$.
+
+3. To show that $\colspace{\mat{A}\mat{B}} \subseteq \colspace{\mat{A}}$:
+   - Let $\vect{w} \in \colspace{\mat{A}\mat{B}}$, so there exists some $\vect{z} \in \Real^p$ such that $\vect{w} = (\mat{A}\mat{B}) \vect{z} = \mat{A}(\mat{B} \vect{z})$.
+   - Since $\mat{B} \vect{z} \in \Real^n$, it follows that $\mat{B} \vect{z}$ is in the domain of $\mat{A}$, and thus $\mat{A}(\mat{B} \vect{z}) \in \colspace{\mat{A}}$.
+   - Hence, $\vect{w} \in \colspace{\mat{A}}$, which implies that $\colspace{\mat{A}\mat{B}} \subseteq \colspace{\mat{A}}$.
+
+4. Since both inclusions hold, we conclude that
+   \[
+   \colspace{\mat{A}} = \colspace{\mat{A}\mat{B}}.
+   \]
+
+This completes the proof.
+
+
+\section*{Question 9}
+
+\textbf{Proof:}
+
+1. Consider the matrix product $\mat{A} \mat{D} \mat{B}^T$. By definition,
+   \[
+   \mat{A} \mat{D} = [\scalar{d}_1 \vect{a}_1, \scalar{d}_2 \vect{a}_2, \dots, \scalar{d}_n \vect{a}_n],
+   \]
+   where each column $\vect{a}_i$ of $\mat{A}$ is scaled by the corresponding diagonal element $\scalar{d}_i$ in $\mat{D}$.
+
+2. Now, the matrix product $\mat{A} \mat{D} \mat{B}^T$ can be expressed as
+   \[
+   \mat{A} \mat{D} \mat{B}^T = \left[\scalar{d}_1 \vect{a}_1, \scalar{d}_2 \vect{a}_2, \dots, \scalar{d}_n \vect{a}_n\right] \begin{bmatrix} \vect{b}_1^T \\ \vect{b}_2^T \\ \vdots \\ \vect{b}_n^T \end{bmatrix}.
+   \]
+
+3. Expanding this product, we get
+   \[
+   \mat{A} \mat{D} \mat{B}^T = \sum_{i=1}^n \scalar{d}_i \vect{a}_i \vect{b}_i^T.
+   \]
+
+4. Each term $\scalar{d}_i \vect{a}_i \vect{b}_i^T$ represents the contribution of the $i$-th column of $\mat{A}$ and the $i$-th row of $\mat{B}^T$, scaled by $\scalar{d}_i$. Summing these contributions for $i = 1, 2, \dots, n$ gives the final result:
+   \[
+   \mat{A} \mat{D} \mat{B}^T = \sum_{i=1}^n \scalar{d}_i \vect{a}_i \vect{b}_i^T.
+   \]
+
+This completes the proof.
+
+\section*{Question 14}
+
+
+To show that \( \vect{S}^\perp \) is a linear subspace, we need to verify that:
+1. \( \vect{S}^\perp \) contains the zero vector.
+2. \( \vect{S}^\perp \) is closed under addition.
+3. \( \vect{S}^\perp \) is closed under scalar multiplication.
+
+1. \textbf{Zero vector}: For any \( \vect{x} \in \vect{S} \), we have \( \vect{0}^T \vect{x} = 0 \). Therefore, \( \vect{0} \in \vect{S}^\perp \).
+
+2. \textbf{Closed under addition}: Let \( \vect{y}_1, \vect{y}_2 \in \vect{S}^\perp \). Then, for any \( \vect{x} \in \vect{S} \),
+   \[
+   (\vect{y}_1 + \vect{y}_2)^T \vect{x} = \vect{y}_1^T \vect{x} + \vect{y}_2^T \vect{x} = 0 + 0 = 0.
+   \]
+   Therefore, \( \vect{y}_1 + \vect{y}_2 \in \vect{S}^\perp \).
+
+3. \textbf{Closed under scalar multiplication}: Let \( \vect{y} \in \vect{S}^\perp \) and let \( \scalar{\alpha} \in \Real \). Then, for any \( \vect{x} \in \vect{S} \),
+   \[
+   (\scalar{\alpha} \vect{y})^T \vect{x} = \scalar{\alpha} (\vect{y}^T \vect{x}) = \scalar{\alpha} \cdot 0 = 0.
+   \]
+   Therefore, \( \scalar{\alpha} \vect{y} \in \vect{S}^\perp \).
+
+Since \( \vect{S}^\perp \) satisfies all three conditions, it is a linear subspace.
+
+
+\section*{Question 15}
+\textbf{Proof:}
+
+Let \( \mat{A} \) be an \( m \times n \) matrix. The \textit{row space} of \( \mat{A} \), denoted by \( \text{Row}(\mat{A}) \), is the span of the rows of \( \mat{A} \). The \textit{null space} of \( \mat{A} \), denoted by \( \text{Null}(\mat{A}) \), is defined as
+\[
+\text{Null}(\mat{A}) = \{\vect{x} \in \Real^n \mid \mat{A} \vect{x} = \vect{0}\}.
+\]
+
+To prove that \( \text{Null}(\mat{A}) \) is the orthogonal complement of \( \text{Row}(\mat{A}) \), consider any \( \vect{x} \in \text{Null}(\mat{A}) \). Then, \( \mat{A} \vect{x} = \vect{0} \), which implies that
+\[
+\vect{r}_i^T \vect{x} = 0 \quad \text{for each row } \vect{r}_i \text{ of } \mat{A}.
+\]
+Thus, \( \vect{x} \) is orthogonal to every row of \( \mat{A} \), meaning \( \vect{x} \in \text{Row}(\mat{A})^\perp \).
+
+Conversely, if \( \vect{x} \in \text{Row}(\mat{A})^\perp \), then \( \vect{r}_i^T \vect{x} = 0 \) for each row \( \vect{r}_i \) of \( \mat{A} \), which implies \( \mat{A} \vect{x} = \vect{0} \), so \( \vect{x} \in \text{Null}(\mat{A}) \).
+
+Therefore, \( \text{Null}(\mat{A}) = \text{Row}(\mat{A})^\perp \).
+
+
+\section*{Question 17}
+\textbf{Proof:}
+
+Let \( \mat{Q} \) be an orthogonal matrix. By definition, a matrix is orthogonal if its columns form an orthonormal basis, which implies
+\[
+\mat{Q}^T \mat{Q} = \mat{I}.
+\]
+Taking determinants on both sides, we have
+\[
+\det(\mat{Q}^T \mat{Q}) = \det(\mat{I}) = 1.
+\]
+Since \( \det(\mat{Q}^T) = \det(\mat{Q}) \), it follows that
+\[
+\det(\mat{Q})^2 = 1.
+\]
+Thus, \( \det(\mat{Q}) = \pm 1 \).
+
+
+
+\section*{Question 19}
+\textbf{proof:}
+
+Let \( \mat{A} \) be a square matrix, and let \( \alpha \in \Real \). Consider the matrix \( \mat{A} - \alpha \mat{I} \), where \( \mat{I} \) is the identity matrix. Suppose \( \lambda \) is an eigenvalue of \( \mat{A} \) with corresponding eigenvector \( \vect{v} \), so that
+\[
+\mat{A} \vect{v} = \lambda \vect{v}.
+\]
+Then,
+\[
+(\mat{A} - \alpha \mat{I}) \vect{v} = \mat{A} \vect{v} - \alpha \mat{I} \vect{v} = \lambda \vect{v} - \alpha \vect{v} = (\lambda - \alpha) \vect{v}.
+\]
+Thus, \( \lambda - \alpha \) is an eigenvalue of \( \mat{A} - \alpha \mat{I} \) with the same eigenvector \( \vect{v} \). Therefore, the eigenvalues of \( \mat{A} - \alpha \mat{I} \) are obtained by shifting each eigenvalue of \( \mat{A} \) by \( -\alpha \).
+
+
+\section*{Question 21}
+\textbf{Proof:}
+To show that \( \mat{A} \) has an eigenvalue \( \lambda = 1 \), consider the transpose \( \mat{A}^T \). Since each column of \( \mat{A} \) sums to 1, each row of \( \mat{A}^T \) also sums to 1. Define \( \vect{1} \) as the vector with all entries equal to 1. Then,
+\[
+\mat{A}^T \vect{1} = \vect{1}.
+\]
+This shows that \( \vect{1} \) is an eigenvector of \( \mat{A}^T \) with eigenvalue \( \lambda = 1 \). Since \( \mat{A} \) and \( \mat{A}^T \) have the same set of eigenvalues, \( \mat{A} \) also has an eigenvalue \( \lambda = 1 \).
+
+
+
+\section*{Question 22}
+\textbf{Proof:}
+
+Let \( \mat{A} \) be a square matrix, and let \( \vect{v} \) be an eigenvector of \( \mat{A} \) with nonzero eigenvalue \( \lambda \neq 0 \). Then,
+\[
+\mat{A} \vect{v} = \lambda \vect{v}.
+\]
+Since \( \lambda \neq 0 \), we can rewrite this as
+\[
+\vect{v} = \frac{1}{\lambda} \mat{A} \vect{v}.
+\]
+This equation shows that \( \vect{v} \) is a linear combination of the columns of \( \mat{A} \). Hence, \( \vect{v} \) lies in the column space of \( \mat{A} \).
+
+
+\section*{Question 23}
+\textbf{Proof:}
+
+Since \( \mat{A} \) is symmetric, we have
+\[
+\mat{A} = \mat{A}^T.
+\]
+Let \( \lambda_i \) and \( \lambda_j \) be distinct eigenvalues of \( \mat{A} \) with corresponding eigenvectors \( \vect{v}_i \) and \( \vect{v}_j \), respectively. Then,
+\[
+\mat{A} \vect{v}_i = \lambda_i \vect{v}_i \quad \text{and} \quad \mat{A} \vect{v}_j = \lambda_j \vect{v}_j.
+\]
+Taking the inner product of \( \mat{A} \vect{v}_i = \lambda_i \vect{v}_i \) with \( \vect{v}_j \), we get
+\[
+\vect{v}_j^T \mat{A} \vect{v}_i = \lambda_i \vect{v}_j^T \vect{v}_i.
+\]
+Similarly, taking the inner product of \( \mat{A} \vect{v}_j = \lambda_j \vect{v}_j \) with \( \vect{v}_i \), we get
+\[
+\vect{v}_i^T \mat{A} \vect{v}_j = \lambda_j \vect{v}_i^T \vect{v}_j.
+\]
+Since \( \mat{A} \) is symmetric, we can transpose both side. Therefore,
+\[
+\vect{v}_j^T \mat{A} \vect{v}_i = \lambda_j \vect{v}_j^T \vect{v}_i.
+\]
+And then
+\[
+\lambda_i \vect{v}_j^T \vect{v}_i = \lambda_j \vect{v}_j^T \vect{v}_i.
+\]
+
+Since \( \lambda_i \neq \lambda_j \), it must be that \( \vect{v}_j^T \vect{v}_i = 0 \), which implies \( \vect{v}_i \perp \vect{v}_j \).
+
+Thus, eigenvectors corresponding to distinct eigenvalues of a real symmetric matrix are orthogonal.
+
+
+\end{document}
+
